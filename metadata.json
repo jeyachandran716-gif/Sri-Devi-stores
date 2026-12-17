@@ -1,0 +1,6 @@
+{
+  "name": "SRI DEVI STORE",
+  "description": "Egg tray price calculator for Sri Devi Store (1 tray = 30 eggs).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
