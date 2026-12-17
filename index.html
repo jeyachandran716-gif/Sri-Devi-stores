@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b182b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SRI DEVI">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
+<link rel="icon" href="/favicon.ico">
 <title>SRI DEVI STORE</title>
 <meta name="description" content="Egg tray price calculator for Sri Devi Store (1 tray = 30 eggs).">
 <meta property="og:title" content="SRI DEVI STORE">
@@ -45,6 +52,14 @@ button{border:0;border-radius:10px;background:var(--brown);color:#fff;font:800 1
 @media (max-width:340px){.top span{display:none}}
 @media (max-height:620px){body{font-size:13.5px}.lbl small{display:none}.logo{width:1.9em;height:1.9em}.ctl{padding:.35em .8em}}
 @media (min-width:700px) and (min-height:700px){.app{max-width:560px}}
+.pwa-btn[hidden],.pwa-ios[hidden],.pwa-offline[hidden]{display:none}
+.pwa-btn{background:var(--yolk);color:var(--brown);font-size:.7em;font-weight:800;padding:.28em .65em;border-radius:6px;line-height:1.2}
+.pwa-ios{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}
+.pwa-ios-card{width:100%;max-width:340px;background:#fff;color:#241608;border-radius:12px;padding:18px;border:2px solid var(--yolk);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.pwa-ios-card h3{font-size:1em;color:var(--brown);margin-bottom:8px}
+.pwa-ios-card p{font-size:.82em;line-height:1.45;margin-bottom:14px}
+.pwa-ios-card button{width:100%;padding:.55em;font-size:.85em;border-radius:8px}
+.pwa-offline{position:fixed;bottom:14px;left:14px;z-index:40;background:var(--yolk);color:var(--brown);font-size:.72em;font-weight:800;padding:.35em .75em;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -54,6 +69,7 @@ button{border:0;border-radius:10px;background:var(--brown);color:#fff;font:800 1
     <div class="logo-fb" id="logoFb">SD</div>
     <div class="name">SRI DEVI STORE</div>
     <span>1 tray = 30 eggs</span>
+    <button class="pwa-btn" id="pwaInstallBtn" type="button" hidden>Install</button>
   </div>
   <div class="board" id="board">
     <div class="row head"><div class="lbl">1 PIECE OF EGG PRICE</div><div class="val"><b>₹</b><input id="price" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—" autofocus></div></div>
@@ -85,5 +101,14 @@ $("logo").onerror=function(){this.style.display="none";$("logoFb").style.display
 board();
 box.focus();
 </script>
+<div class="pwa-ios" id="pwaIosGuide" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install SRI DEVI STORE</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.</p>
+    <button id="pwaIosClose" type="button">Close</button>
+  </div>
+</div>
+<div class="pwa-offline" id="pwaOfflineBadge" hidden>Offline Mode</div>
+<script type="module" src="/src/pwa.ts"></script>
 </body>
 </html>
